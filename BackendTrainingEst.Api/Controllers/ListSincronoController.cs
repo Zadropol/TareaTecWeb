@@ -37,19 +37,31 @@ namespace BackendTrainingEst.Api.Controllers
         public ActionResult<Persona> Create(
             Persona nueva)
         {
-            nueva.Id = personas.Any() ?
-                personas.Max(a => a.Id) + 1 :
-                1;
+            try
+            {
+                //if(nueva.Edad > 100)
+                //    throw new Exception("edades menores menores o iguales 100");
 
-            //if (personas.Any())
-            //    nueva.Id = personas.Max(a => a.Id) + 1;
-            //else
-            //    nueva.Id = 1;
+                nueva.Id = personas.Any() ?
+                        personas.Max(a => a.Id) + 1 :
+                        1;
 
-            personas.Add(nueva);
+                //if (personas.Any())
+                //    nueva.Id = personas.Max(a => a.Id) + 1;
+                //else
+                //    nueva.Id = 1;
 
-            return CreatedAtAction(nameof(GetById),
-                new { id = nueva.Id }, nueva);
+                
+
+                personas.Add(nueva);
+
+                return CreatedAtAction(nameof(GetById),
+                    new { id = nueva.Id }, nueva);
+            }
+            catch (Exception error)
+            {
+                return BadRequest(error.Message);
+            }
         }
 
         [HttpPut("{id:int}")]
@@ -64,5 +76,14 @@ namespace BackendTrainingEst.Api.Controllers
             return Ok(persona);
         }
 
+        [HttpDelete("{id:int}")]
+        public IActionResult Delete(int id)
+        {
+            var persona = personas.FirstOrDefault(a => a.Id == id);
+            if (persona is null) return NotFound();
+
+            personas.Remove(persona);
+            return NoContent();
+        }
     }
 }

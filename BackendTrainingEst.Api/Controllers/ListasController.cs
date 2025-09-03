@@ -10,6 +10,8 @@ namespace BackendTrainingEst.Api.Controllers
     [ApiController]
     public class ListasController : ControllerBase
     {
+
+
         #region Lista Generica
         [HttpGet("generica")]
         public IActionResult ListaGenerica()
