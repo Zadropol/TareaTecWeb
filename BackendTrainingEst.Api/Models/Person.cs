@@ -14,5 +14,7 @@ namespace BackendTrainingEst.Api.Models
         public string  LastName { get; set; }
 
         public DateTime Birthday { get; set; }
+
+        public int Edad { get; set; }
     }
 }
